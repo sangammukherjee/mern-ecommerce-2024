@@ -1,6 +1,10 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
+
+const url = import.meta.env.VITE_MAIN_BACKEND_URL;
+
+
 const initialState = {
   isLoading: false,
   productList: [],
@@ -18,7 +22,7 @@ export const fetchAllFilteredProducts = createAsyncThunk(
     });
 
     const result = await axios.get(
-      `http://localhost:5000/api/shop/products/get?${query}`
+      `${url}/api/shop/products/get?${query}`
     );
 
     console.log(result);
@@ -31,7 +35,7 @@ export const fetchProductDetails = createAsyncThunk(
   "/products/fetchProductDetails",
   async (id) => {
     const result = await axios.get(
-      `http://localhost:5000/api/shop/products/get/${id}`
+      `${url}/api/shop/products/get/${id}`
     );
 
     return result?.data;

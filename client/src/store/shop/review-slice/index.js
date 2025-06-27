@@ -1,6 +1,10 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
+
+const url = import.meta.env.VITE_MAIN_BACKEND_URL;
+
+
 const initialState = {
   isLoading: false,
   reviews: [],
@@ -10,7 +14,7 @@ export const addReview = createAsyncThunk(
   "/order/addReview",
   async (formdata) => {
     const response = await axios.post(
-      `http://localhost:5000/api/shop/review/add`,
+      `${url}/api/shop/review/add`,
       formdata
     );
 
@@ -20,7 +24,7 @@ export const addReview = createAsyncThunk(
 
 export const getReviews = createAsyncThunk("/order/getReviews", async (id) => {
   const response = await axios.get(
-    `http://localhost:5000/api/shop/review/${id}`
+    `${url}/api/shop/review/${id}`
   );
 
   return response.data;
