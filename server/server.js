@@ -26,7 +26,7 @@ dotenv.config();
 
 mongoose
   .connect(process.env.MONGODB_URL)
-  .then(() => console.log("MongoDB ATLAS connected"))
+  .then(() => console.log("MongoDB connected"))
   .catch((error) => console.log(error));
 
 const app = express();
