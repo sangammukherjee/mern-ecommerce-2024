@@ -1,6 +1,13 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
+
+// backend url
+
+const authUrl = import.meta.env.VITE_BACKEND_AUTH_URL;
+
+
+
 const initialState = {
   isAuthenticated: false,
   isLoading: true,
@@ -12,7 +19,7 @@ export const registerUser = createAsyncThunk(
 
   async (formData) => {
     const response = await axios.post(
-      "http://localhost:5000/api/auth/register",
+      `${authUrl}/register`,
       formData,
       {
         withCredentials: true,
@@ -28,7 +35,7 @@ export const loginUser = createAsyncThunk(
 
   async (formData) => {
     const response = await axios.post(
-      "http://localhost:5000/api/auth/login",
+      `${authUrl}/login`,
       formData,
       {
         withCredentials: true,
@@ -37,6 +44,7 @@ export const loginUser = createAsyncThunk(
 
     return response.data;
   }
+
 );
 
 export const logoutUser = createAsyncThunk(
@@ -44,7 +52,7 @@ export const logoutUser = createAsyncThunk(
 
   async () => {
     const response = await axios.post(
-      "http://localhost:5000/api/auth/logout",
+      `${authUrl}/logout`,
       {},
       {
         withCredentials: true,
@@ -60,7 +68,7 @@ export const checkAuth = createAsyncThunk(
 
   async () => {
     const response = await axios.get(
-      "http://localhost:5000/api/auth/check-auth",
+      `${authUrl}/check-auth`,
       {
         withCredentials: true,
         headers: {
